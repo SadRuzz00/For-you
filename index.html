@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — Our Story</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ BACKGROUND PARTICLE CANVAS ░░ -->
+  <canvas id="canvas"></canvas>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 1 — THE ASK
+  ══════════════════════════════════════════ -->
+  <section id="screen-ask" class="screen active">
+
+    <!-- Animated flower illustration -->
+    <div class="ask-flower">
+      <svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stem -->
+        <path d="M60 155 Q55 120 60 90" stroke="#5a7a4a" stroke-width="2.5" stroke-linecap="round"
+              stroke-dasharray="80" stroke-dashoffset="80"
+              style="animation: dStem 1.2s ease forwards 0.2s;" />
+        <!-- Left leaf -->
+        <ellipse cx="46" cy="118" rx="11" ry="6" fill="#6a9457" transform="rotate(-35 46 118)"
+                 opacity="0" style="animation: lPop 0.4s ease forwards 1.1s;" />
+        <!-- Right leaf -->
+        <ellipse cx="74" cy="105" rx="11" ry="6" fill="#6a9457" transform="rotate(30 74 105)"
+                 opacity="0" style="animation: lPop 0.4s ease forwards 1.3s;" />
+
+        <!-- Petals — 8 around center (cx=60, cy=82) -->
+        <g transform="translate(60,82)">
+          <!-- Each petal uses pPop animation with a custom --r for rotation -->
+          <ellipse rx="7" ry="20" fill="#c8566e" opacity="0"
+                   style="--r:0deg;   transform-origin:0 0; animation: pPop 0.5s ease forwards 1.6s;" />
+          <ellipse rx="7" ry="20" fill="#d4687e" opacity="0"
+                   style="--r:45deg;  transform-origin:0 0; animation: pPop 0.5s ease forwards 1.72s;"
+                   transform="rotate(45)" />
+          <ellipse rx="7" ry="20" fill="#c8566e" opacity="0"
+                   style="--r:90deg;  transform-origin:0 0; animation: pPop 0.5s ease forwards 1.84s;"
+                   transform="rotate(90)" />
+          <ellipse rx="7" ry="20" fill="#b84060" opacity="0"
+                   style="--r:135deg; transform-origin:0 0; animation: pPop 0.5s ease forwards 1.96s;"
+                   transform="rotate(135)" />
+          <ellipse rx="7" ry="20" fill="#c8566e" opacity="0"
+                   style="--r:180deg; transform-origin:0 0; animation: pPop 0.5s ease forwards 2.08s;"
+                   transform="rotate(180)" />
+          <ellipse rx="7" ry="20" fill="#d4687e" opacity="0"
+                   style="--r:225deg; transform-origin:0 0; animation: pPop 0.5s ease forwards 2.20s;"
+                   transform="rotate(225)" />
+          <ellipse rx="7" ry="20" fill="#c8566e" opacity="0"
+                   style="--r:270deg; transform-origin:0 0; animation: pPop 0.5s ease forwards 2.32s;"
+                   transform="rotate(270)" />
+          <ellipse rx="7" ry="20" fill="#b84060" opacity="0"
+                   style="--r:315deg; transform-origin:0 0; animation: pPop 0.5s ease forwards 2.44s;"
+                   transform="rotate(315)" />
+          <!-- Center -->
+          <circle r="9" fill="#c9954a" opacity="0"
+                  style="animation: lPop 0.3s ease forwards 2.6s;" />
+          <circle r="5" fill="#e8c87a" opacity="0"
+                  style="animation: lPop 0.3s ease forwards 2.8s;" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="ask-title">
+      Will you be<br /><span>my Valentine?</span>
+    </h1>
+    <p class="ask-sub">A small question with a very big heart</p>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="goStory()">Yes, always ♡</button>
+      <button class="btn btn-no"  onmouseenter="runAway(this)" onclick="goNo()">No…</button>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 2 — NO RESPONSE
+  ══════════════════════════════════════════ -->
+  <section id="screen-no" class="screen">
+
+    <div class="no-emoji">🥀</div>
+    <h2 class="no-title">Are you sure about that?</h2>
+    <p class="no-text">
+      The flower wilts a little… the petals droop… somewhere a lone violin
+      plays. <em>Was it something I said?</em> Give it one more thought —
+      I promise it'll be worth it.
+    </p>
+    <button class="btn-retry" onclick="goAsk()">← Let me reconsider</button>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 3 — OUR STORY
+  ══════════════════════════════════════════ -->
+  <section id="screen-story" class="screen">
+    <div class="story-inner">
+
+      <!-- ── Header ── -->
+      <header class="story-header">
+        <p class="story-eyebrow">A love letter in chapters</p>
+        <h1 class="story-title">For <span>You</span> —<br />Our Story</h1>
+        <div class="story-rule"></div>
+        <p class="story-intro">
+          Every love story starts somewhere small — a glance, a laugh, a quiet moment
+          that neither person forgets. This one starts with you.
+        </p>
+      </header>
+
+      <!-- ── Chapter I ── -->
+      <article class="chapter chapter-card">
+        <span class="chapter-icon">✨</span>
+        <p class="chapter-num">Chapter I</p>
+        <h2 class="chapter-title">The Moment I Noticed You</h2>
+        <div class="chapter-body">
+          <p>
+            It wasn't loud or dramatic. It was quiet — the kind of moment that slips
+            past before you can name it. But somehow, in that unremarkable instant,
+            something shifted. I noticed the way you laughed without caring who was
+            watching, the way you made everyone around you feel less alone.
+          </p>
+          <div class="ch-rule"></div>
+          <div class="pull-quote">
+            "Some people arrive in your life and rearrange everything — without
+            even trying."
+          </div>
+          <p>
+            That was you. <em>That's always been you.</em>
+          </p>
+        </div>
+      </article>
+
+      <!-- ── Chapter II ── -->
+      <article class="chapter">
+        <span class="chapter-icon">🌱</span>
+        <p class="chapter-num">Chapter II</p>
+        <h2 class="chapter-title">How It Grew</h2>
+        <div class="chapter-body">
+          <p>
+            It started with small things. A shared joke that only we understood.
+            A message sent at midnight just because something reminded me of you.
+            The comfortable silence that settles between two people who don't need
+            to fill every second — but somehow always have something to say.
+          </p>
+          <p>
+            I didn't plan any of it. It grew the way good things do —
+            <strong>quietly, steadily, until it was simply the most natural thing
+            in the world.</strong>
+          </p>
+        </div>
+      </article>
+
+      <!-- ── Chapter III ── -->
+      <article class="chapter chapter-card">
+        <span class="chapter-icon">🕯️</span>
+        <p class="chapter-num">Chapter III</p>
+        <h2 class="chapter-title">The Little Things I Keep</h2>
+        <div class="chapter-body">
+          <p>
+            The way you scrunch your nose when something surprises you. The
+            particular enthusiasm you bring to the things you love. How your
+            voice sounds when you're genuinely happy about something — completely
+            unguarded, completely real.
+          </p>
+          <div class="ch-rule"></div>
+          <p>
+            I collect these moments like pressed flowers. <em>Each one a page
+            in a book I never want to finish.</em>
+          </p>
+        </div>
+      </article>
+
+      <!-- ── Chapter IV ── -->
+      <article class="chapter">
+        <span class="chapter-icon">🌙</span>
+        <p class="chapter-num">Chapter IV</p>
+        <h2 class="chapter-title">What I Want You to Know</h2>
+        <div class="chapter-body">
+          <p>
+            You are seen. Not just the version of yourself you show to the world —
+            the polished, careful one — but the whole of you. The uncertain parts.
+            The tender parts. The brilliant parts you haven't quite claimed yet.
+          </p>
+          <div class="pull-quote">
+            "I'm not looking for perfect. I'm looking for <em>you</em> — which,
+            as far as I'm concerned, is better."
+          </div>
+          <p>
+            <strong>That's what this is.</strong> Simple as that.
+          </p>
+        </div>
+      </article>
+
+      <!-- ── Chapter V ── -->
+      <article class="chapter chapter-card">
+        <span class="chapter-icon">🌸</span>
+        <p class="chapter-num">Chapter V</p>
+        <h2 class="chapter-title">What Comes Next</h2>
+        <div class="chapter-body">
+          <p>
+            I don't need grand gestures or perfect timing. I just want more
+            mornings that feel unhurried, more evenings with nowhere in particular
+            to be, more of the ordinary days that only feel ordinary until you
+            look back and realize — <em>those were the good ones.</em>
+          </p>
+          <p>
+            I want to write those days with you.
+          </p>
+        </div>
+      </article>
+
+      <!-- ── Finale ── -->
+      <footer class="story-finale">
+
+        <!-- Mini bobbing flowers -->
+        <div class="finale-flowers">
+          <!-- Five tiny flower SVGs -->
+          <svg class="mini-f" viewBox="0 0 38 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 55 Q17 42 19 30" stroke="#5a7a4a" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(19,26)">
+              <ellipse rx="4" ry="11" fill="#c8566e" />
+              <ellipse rx="4" ry="11" fill="#d4687e" transform="rotate(60)"/>
+              <ellipse rx="4" ry="11" fill="#b84060" transform="rotate(120)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(180)"/>
+              <ellipse rx="4" ry="11" fill="#d4687e" transform="rotate(240)"/>
+              <ellipse rx="4" ry="11" fill="#b84060" transform="rotate(300)"/>
+              <circle r="5" fill="#c9954a"/>
+            </g>
+          </svg>
+          <svg class="mini-f" viewBox="0 0 38 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 55 Q17 42 19 30" stroke="#5a7a4a" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(19,26)">
+              <ellipse rx="4" ry="11" fill="#e8a0b0" />
+              <ellipse rx="4" ry="11" fill="#f2c4ce" transform="rotate(60)"/>
+              <ellipse rx="4" ry="11" fill="#e8a0b0" transform="rotate(120)"/>
+              <ellipse rx="4" ry="11" fill="#f2c4ce" transform="rotate(180)"/>
+              <ellipse rx="4" ry="11" fill="#e8a0b0" transform="rotate(240)"/>
+              <ellipse rx="4" ry="11" fill="#f2c4ce" transform="rotate(300)"/>
+              <circle r="5" fill="#e8c87a"/>
+            </g>
+          </svg>
+          <svg class="mini-f" viewBox="0 0 38 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 55 Q17 42 19 30" stroke="#5a7a4a" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(19,26)">
+              <ellipse rx="4" ry="11" fill="#c8566e" />
+              <ellipse rx="4" ry="11" fill="#d4687e" transform="rotate(45)"/>
+              <ellipse rx="4" ry="11" fill="#b84060" transform="rotate(90)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(135)"/>
+              <ellipse rx="4" ry="11" fill="#d4687e" transform="rotate(180)"/>
+              <ellipse rx="4" ry="11" fill="#b84060" transform="rotate(225)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(270)"/>
+              <ellipse rx="4" ry="11" fill="#d4687e" transform="rotate(315)"/>
+              <circle r="5" fill="#c9954a"/>
+            </g>
+          </svg>
+          <svg class="mini-f" viewBox="0 0 38 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 55 Q17 42 19 30" stroke="#5a7a4a" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(19,26)">
+              <ellipse rx="4" ry="11" fill="#e8a0b0" />
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(60)"/>
+              <ellipse rx="4" ry="11" fill="#e8a0b0" transform="rotate(120)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(180)"/>
+              <ellipse rx="4" ry="11" fill="#e8a0b0" transform="rotate(240)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(300)"/>
+              <circle r="5" fill="#c9954a"/>
+            </g>
+          </svg>
+          <svg class="mini-f" viewBox="0 0 38 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 55 Q17 42 19 30" stroke="#5a7a4a" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(19,26)">
+              <ellipse rx="4" ry="11" fill="#f2c4ce" />
+              <ellipse rx="4" ry="11" fill="#e8a0b0" transform="rotate(60)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(120)"/>
+              <ellipse rx="4" ry="11" fill="#f2c4ce" transform="rotate(180)"/>
+              <ellipse rx="4" ry="11" fill="#e8a0b0" transform="rotate(240)"/>
+              <ellipse rx="4" ry="11" fill="#c8566e" transform="rotate(300)"/>
+              <circle r="5" fill="#e8c87a"/>
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="finale-title">So here we are.</h2>
+        <p class="finale-text">
+          At the end of all these words is just one simple truth —
+          <em>I'm really glad you exist.</em> And I'm even more glad
+          that somehow, out of everywhere and everyone, our stories ended
+          up on the same page.
+        </p>
+        <p class="finale-sig">— Yours, always ♡</p>
+
+        <button class="btn-back" onclick="goAsk()">↩ Read again from the start</button>
+      </footer>
+
+    </div>
+  </section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
